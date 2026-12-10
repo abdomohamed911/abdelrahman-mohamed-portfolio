@@ -58,7 +58,7 @@ const projects: Project[] = [
   {
     title: "Task Management API",
     image: "2-task-management-api",
-    summary: "A Notion-style workspace with editable pages, blocks and a shared to-do view. The original task API is still available in the same project.",
+    summary: "A Notion-style workspace where pages live in a sidebar and the block editor handles headings, bullets and to-dos that save as you type. You can sign up, give a task a priority colour and a due date, drag pages and blocks around, run a 25 minute focus timer, and see tasks on a calendar on the day they are due.",
     stack: ["JavaScript", "Node.js", "Express"],
     live: "https://task-management-api-yc0p.onrender.com/app/",
   },
