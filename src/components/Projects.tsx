@@ -2,6 +2,7 @@ import { ExternalLink, Github } from "lucide-react";
 
 type Project = {
   title: string;
+  image: string;
   summary: string;
   stack: string[];
   live: string;
@@ -12,6 +13,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "Ironmonger",
+    image: "1-ironmonger",
     summary:
       "A React and TypeScript storefront with working accounts, carts and orders, backed by Express and MongoDB. The repository includes Redis caching, Docker Compose and a k6 load test.",
     stack: ["React", "TypeScript", "Express", "MongoDB", "Redis", "Docker"],
@@ -21,6 +23,7 @@ const projects: Project[] = [
   },
   {
     title: "AI Code Review Assistant",
+    image: "2-ai-code-review-assistant",
     summary:
       "Reviews pull request diffs with OpenAI or Anthropic and returns structured findings per file. The browser demo runs rule-based checks and shows an example of model output; it does not call either API.",
     stack: ["Python", "OpenAI API", "Anthropic API", "GitHub Actions", "PyTest"],
@@ -29,6 +32,7 @@ const projects: Project[] = [
   },
   {
     title: "ReviQuiz",
+    image: "8-revquiz-platform",
     summary: "A course revision app with timed quizzes, question navigation and score tracking.",
     stack: ["React", "TypeScript", "Express", "MongoDB"],
     live: "https://revquiz-client.onrender.com",
@@ -36,6 +40,7 @@ const projects: Project[] = [
   },
   {
     title: "Document RAG",
+    image: "4-document-rag",
     summary: "Searches Sherlock Holmes stories using embeddings and keyword matching. The demo shows matching passages with scores and answers by quoting the text rather than calling a language model.",
     stack: ["Python", "Embeddings", "TF-IDF"],
     live: "https://document-rag-1bw9.onrender.com",
@@ -43,6 +48,7 @@ const projects: Project[] = [
   },
   {
     title: "Census Income Model",
+    image: "5-census-income-model",
     summary: "Compares classifiers on the UCI Adult dataset using pandas and scikit-learn. The demo runs a prediction, and the repo records results on held-out data.",
     stack: ["Python", "pandas", "scikit-learn"],
     live: "https://census-income-model.onrender.com",
@@ -50,6 +56,7 @@ const projects: Project[] = [
   },
   {
     title: "Code Quality Analyzer",
+    image: "6-code-quality-analyzer",
     summary: "A browser demo for reviewing code quality, including complexity and maintainability.",
     stack: ["JavaScript"],
     live: "https://abdomohamed911.github.io/code-quality-analyzer/",
@@ -57,9 +64,10 @@ const projects: Project[] = [
   },
   {
     title: "Task Management API",
-    summary: "A REST API for managing tasks, with request validation and documentation.",
+    image: "7-task-management-api",
+    summary: "A Notion-style workspace with editable pages, blocks and a shared to-do view. The original task API is still available in the same project.",
     stack: ["JavaScript", "Node.js", "Express"],
-    live: "https://task-management-api-yc0p.onrender.com/",
+    live: "https://task-management-api-yc0p.onrender.com/app/",
     repo: "https://github.com/abdomohamed911/task-management-api",
   },
 ];
@@ -75,6 +83,15 @@ export const Projects = () => {
               key={project.title}
               className="flex flex-col rounded-2xl border border-border/60 bg-card/40 p-6"
             >
+              <img
+                src={`${import.meta.env.BASE_URL}${project.image}.webp`}
+                alt={`${project.title} live demo screenshot`}
+                width={1280}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="mb-5 aspect-[8/5] w-full rounded-lg border border-border/60 object-cover"
+              />
               <h3 className="text-lg font-semibold">{project.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {project.summary}
