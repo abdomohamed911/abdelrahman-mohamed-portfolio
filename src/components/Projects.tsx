@@ -12,7 +12,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "Ironmonger",
-    image: "9-ironmonger",
+    image: "16-9-ironmonger",
     summary:
       "A React and TypeScript storefront with working accounts, carts and orders, backed by Express and MongoDB. The repository includes Redis caching, Docker Compose and a k6 load test.",
     stack: ["React", "TypeScript", "Express", "MongoDB", "Redis", "Docker"],
@@ -21,7 +21,7 @@ const projects: Project[] = [
   },
   {
     title: "AI Code Review Assistant",
-    image: "10-ai-code-review-assistant",
+    image: "17-10-ai-code-review-assistant",
     summary:
       "Reviews pull request diffs with OpenAI or Anthropic and returns structured findings per file. The browser demo runs rule-based checks and shows an example of model output; it does not call either API.",
     stack: ["Python", "OpenAI API", "Anthropic API", "GitHub Actions", "PyTest"],
@@ -29,35 +29,35 @@ const projects: Project[] = [
   },
   {
     title: "ReviQuiz",
-    image: "11-revquiz-platform",
+    image: "18-11-revquiz-platform",
     summary: "A course revision app with timed quizzes, question navigation and score tracking.",
     stack: ["React", "TypeScript", "Express", "MongoDB"],
     live: "https://revquiz-client.onrender.com",
   },
   {
     title: "Document RAG",
-    image: "12-document-rag",
+    image: "19-12-document-rag",
     summary: "Searches Sherlock Holmes stories using embeddings and keyword matching. The demo shows matching passages with scores and answers by quoting the text rather than calling a language model.",
     stack: ["Python", "Embeddings", "TF-IDF"],
     live: "https://document-rag-1bw9.onrender.com",
   },
   {
     title: "Census Income Model",
-    image: "13-census-income-model",
+    image: "20-13-census-income-model",
     summary: "Compares classifiers on the UCI Adult dataset using pandas and scikit-learn. The demo runs a prediction, and the repo records results on held-out data.",
     stack: ["Python", "pandas", "scikit-learn"],
     live: "https://census-income-model.onrender.com",
   },
   {
     title: "Code Quality Analyzer",
-    image: "14-code-quality-analyzer",
+    image: "21-14-code-quality-analyzer",
     summary: "A browser demo for reviewing code quality, including complexity and maintainability.",
     stack: ["JavaScript"],
     live: "https://abdomohamed911.github.io/code-quality-analyzer/",
   },
   {
     title: "Task Management API",
-    image: "15-task-management-api",
+    image: "22-15-task-management-api",
     summary: "A Notion-style workspace with editable pages, blocks and a shared to-do view. The original task API is still available in the same project.",
     stack: ["JavaScript", "Node.js", "Express"],
     live: "https://task-management-api-yc0p.onrender.com/app/",
