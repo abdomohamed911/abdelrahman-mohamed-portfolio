@@ -12,7 +12,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "Ironmonger",
-    image: "16-9-ironmonger",
+    image: "1-ironmonger",
     summary:
       "A React and TypeScript storefront with working accounts, carts and orders, backed by Express and MongoDB. The repository includes Redis caching, Docker Compose and a k6 load test.",
     stack: ["React", "TypeScript", "Express", "MongoDB", "Redis", "Docker"],
