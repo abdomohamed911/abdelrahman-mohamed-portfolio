@@ -1,134 +1,86 @@
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { Briefcase, Calendar } from "lucide-react";
+type Job = {
+  role: string;
+  org: string;
+  period: string;
+  place: string;
+  points: string[];
+};
 
-const experiences = [
+const jobs: Job[] = [
   {
-    company: "IBM",
-    role: "Learning Facilitator",
-    period: "Apr 2021 - Present",
-    description: [
-      "Facilitate technology-focused learning experiences for participants across various skill levels",
-      "Support learners in understanding complex technical concepts and practical applications",
-      "Provide guidance and resources to enhance learning outcomes in technology-related subjects",
-    ],
-    color: "from-blue-500 to-cyan-500",
+    role: "Sales Promoter",
+    org: "Castle at Raya",
+    period: "Sep 2026 – Present",
+    place: "",
+    points: [],
   },
   {
-    company: "Sprints",
-    role: "Generative AI Trainee",
-    period: "Jan 2025 - Mar 2025",
-    description: [
-      "Successfully completed the GAIC Program with comprehensive training in AI-driven digital marketing",
-      "Developed expertise in prompt engineering techniques for optimizing AI tool performance",
-      "Implemented Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs)",
-      "Applied AI techniques to digital marketing strategies and audience targeting",
-    ],
-    color: "from-purple-500 to-pink-500",
+    role: "Sales Promoter",
+    org: "IQ Egypt (B.TECH)",
+    period: "2026",
+    place: "",
+    points: [],
   },
   {
-    company: "Udacity",
-    role: "Frontend Web Developer",
-    period: "Sep 2024 - Jan 2025",
-    description: [
-      "Developed responsive web interfaces using modern frontend technologies",
-      "Collaborated with development teams to implement user-friendly web applications",
-      "Applied best practices in HTML5, CSS, and JavaScript for cross-browser compatibility",
-      "Participated in code reviews and debugging processes to ensure high-quality deliverables",
+    role: "Generative AI Engineer",
+    org: "Sprints",
+    period: "Jan 2025 – Mar 2025",
+    place: "Alexandria, Egypt",
+    points: [
+      "Built a RAG pipeline for an e-learning platform with LangChain, OpenAI text-embedding-3-small and Chroma; retrieval accuracy improved measurably over a vanilla GPT-4 zero-shot baseline, validated by a custom PyTest harness across about 40 domain-specific test cases.",
+      "Designed prompt chaining and agentic workflows to process educational content end to end, and cut mean response latency by reworking context window usage and chunking rather than adding model calls.",
     ],
-    color: "from-cyan-500 to-teal-500",
+  },
+  {
+    role: "Full-Stack Developer Intern",
+    org: "Udacity",
+    period: "Sep 2024 – Jan 2025",
+    place: "Remote",
+    points: [
+      "Delivered 2 internal web applications in Angular and TypeScript, with Jest unit tests on critical reducer and service logic reaching 82% line coverage on owned modules.",
+      "Fixed 30+ UI/UX bugs with Chrome DevTools and Lighthouse, including three LCP regressions checked with before and after performance scores, and took part in 20+ Agile code reviews.",
+    ],
+  },
+  {
+    role: "IBM SkillsBuild Student Ambassador",
+    org: "IBM SkillsBuild",
+    period: "Sep 2023 – Apr 2026",
+    place: "Egypt",
+    points: [
+      "Led workshops on Git, OOP fundamentals and code-review practices for CS students, with 30 to 80 attendees across sessions.",
+      "Completed IBM learning tracks in AI, cloud computing and cybersecurity, and supported peers through certification prep and study groups.",
+    ],
   },
 ];
 
 export const Experience = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
   return (
-    <section id="experience" className="relative py-32 px-6 overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
-        >
-          <h2 className="text-5xl md:text-6xl font-bold mb-6">
-            Work <span className="text-gradient">Experience</span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            My professional journey in tech, from education to development and AI
-          </p>
-        </motion.div>
-
-        <div className="relative">
-          {/* Vertical timeline line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-primary opacity-30 transform md:-translate-x-1/2" />
-
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.company}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              className={`relative mb-16 md:mb-24 ${
-                index % 2 === 0 ? "md:pr-[50%]" : "md:pl-[50%] md:text-right"
-              }`}
-            >
-              {/* Timeline dot */}
-              <div className="absolute left-0 md:left-1/2 top-6 w-4 h-4 rounded-full bg-primary transform md:-translate-x-1/2 z-10">
-                <div className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
+    <section id="experience" className="border-t border-border/40 px-5 py-16">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="text-2xl font-bold sm:text-3xl">Experience</h2>
+        <ol className="mt-8 space-y-8">
+          {jobs.map((job) => (
+            <li key={job.role + job.org} className="border-l border-border/60 pl-5">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 className="text-base font-semibold">
+                  {job.role}, <span className="text-primary">{job.org}</span>
+                </h3>
+                <p className="text-sm text-muted-foreground">{job.period}</p>
               </div>
-
-              <div className={`ml-8 md:ml-0 ${index % 2 === 0 ? "md:mr-12" : "md:ml-12"}`}>
-                <div className="group relative p-8 glass-card rounded-2xl hover:bg-primary/5 transition-all duration-500 overflow-hidden">
-                  {/* Gradient overlay */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${exp.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}
-                  />
-
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className={`p-2 glass-card rounded-lg bg-gradient-to-br ${exp.color}`}>
-                        <Briefcase className="w-5 h-5 text-white" />
-                      </div>
-                      <div className={index % 2 === 0 ? "" : "md:text-right md:flex-1"}>
-                        <h3 className="text-2xl font-bold">{exp.role}</h3>
-                        <p className="text-primary font-semibold">{exp.company}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-muted-foreground mb-6">
-                      <Calendar className="w-4 h-4" />
-                      <span>{exp.period}</span>
-                    </div>
-
-                    <ul className={`space-y-3 ${index % 2 === 0 ? "" : "md:text-right"}`}>
-                      {exp.description.map((item, i) => (
-                        <li key={i} className="text-muted-foreground flex items-start gap-3">
-                          <span className={`text-primary mt-1 ${index % 2 === 0 ? "" : "md:order-2"}`}>
-                            •
-                          </span>
-                          <span className="flex-1">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Animated corner accent */}
-                  <div
-                    className={`absolute -bottom-10 ${
-                      index % 2 === 0 ? "-right-10" : "-left-10"
-                    } w-40 h-40 bg-gradient-to-br ${exp.color} rounded-full blur-3xl opacity-20 group-hover:scale-150 transition-transform duration-700`}
-                  />
-                </div>
-              </div>
-            </motion.div>
+              {job.place && <p className="mt-1 text-sm text-muted-foreground">{job.place}</p>}
+              {job.points.length > 0 && <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                {job.points.map((point) => (
+                  <li key={point} className="flex gap-2">
+                    <span aria-hidden="true" className="text-primary">
+                      •
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
