@@ -7,7 +7,7 @@
       (function () {
         var path = location.pathname + location.search + location.hash;
         sessionStorage.setItem("spa-redirect", path);
-        location.replace("/abdelrahman-mohamed-portfolio/");
+        location.replace("/abdelrahman-mohamed-portfolio/?r=" + Date.now());
       })();
     </script>
   </head>
