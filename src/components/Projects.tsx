@@ -191,7 +191,7 @@ export const Projects = () => (
     <div className="mx-auto max-w-[1400px]">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Reveal>
-          <h2 className="display outline-display text-[clamp(2.4rem,9vw,7rem)]">
+          <h2 className="display outline-display text-[clamp(2.6rem,11vw,8.6rem)]">
             <MaskedLines lines={["Projects"]} />
           </h2>
         </Reveal>
