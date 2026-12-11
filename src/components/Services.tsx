@@ -32,7 +32,7 @@ export const Services = () => (
 
       <div className="mt-10 sm:mt-16">
         {services.map((service, index) => (
-          <Reveal key={service.title} delay={index * 0.04}>
+          <Reveal key={service.title} delay={index * 0.07}>
             <div className="group grid gap-3 border-t border-black/15 py-7 transition-colors sm:grid-cols-[5rem_1fr_1.2fr] sm:items-baseline sm:gap-8 sm:py-9">
               <span className="font-display text-[13px] tracking-[0.18em] text-black/35">
                 {String(index + 1).padStart(2, "0")}
