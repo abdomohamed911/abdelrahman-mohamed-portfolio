@@ -40,8 +40,10 @@ export const Contact = () => {
     <section id="contact" className="relative bg-[#f2f0ec] px-4 pb-24 pt-6 text-[#0c0c0c] sm:px-8 sm:pb-32">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
-          <h2 className="display text-center text-[clamp(2rem,7.5vw,6rem)] leading-[0.9]">
-            Let&apos;s get in touch
+          <h2 className="display text-[clamp(2.8rem,9vw,7rem)] uppercase leading-[0.82] tracking-[-0.02em]">
+            <span className="block">Let&apos;s</span>
+            <span className="block">Get in</span>
+            <span className="block">Touch</span>
           </h2>
         </Reveal>
 
