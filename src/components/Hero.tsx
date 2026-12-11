@@ -41,7 +41,7 @@ export const Hero = () => {
           </div>
 
           <div className="relative z-20 mt-4 grid w-full gap-6 sm:mt-0 sm:grid-cols-[1.15fr_0.85fr] sm:items-end">
-            <p className="max-w-md text-[14px] leading-relaxed text-white/60 sm:text-[15px]">
+            <p className="max-w-[calc(var(--unit)*3.6)] text-[14px] leading-relaxed text-white/60 sm:text-[15px]">
               Full-stack engineer working mostly in React, TypeScript, Node and Python. I build AI
               features that hold up outside a notebook, and I ship them as products you can open and
               click.
