@@ -34,7 +34,7 @@ export const Character = () => {
       style={{ y, scale }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="relative z-10 mx-auto w-[clamp(280px,46vw,640px)] [perspective:1000px]"
+      className="relative z-10 mx-auto w-[clamp(260px,38vw,540px)] [perspective:1000px]"
     >
       <div
         className="float-slow relative"
