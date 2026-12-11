@@ -36,7 +36,7 @@ export const Hero = () => {
             </span>
           </h1>
 
-          <div className="relative z-10 -mt-[clamp(0px,1vw,14px)]">
+          <div className="relative z-10 -mt-[clamp(0px,7vw,96px)]">
             <Character />
           </div>
 
