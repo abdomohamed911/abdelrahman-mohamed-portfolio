@@ -64,7 +64,7 @@ export const Services = () => {
     id="services"
     className="relative bg-[#f2f0ec] text-[#0c0c0c] sm:min-h-[175vh]"
   >
-    <div className="px-4 py-16 sm:sticky sm:top-0 sm:flex sm:min-h-[100svh] sm:items-center sm:overflow-hidden sm:px-8 sm:py-24">
+    <div className="px-[calc(var(--unit)*1.4)] py-[calc(var(--unit)*2)] sm:sticky sm:top-0 sm:flex sm:min-h-[100svh] sm:items-center sm:overflow-hidden sm:px-[calc(var(--unit)*2)] sm:py-[var(--unit)]">
     <div
       className="mx-auto w-full max-w-[1400px] [transform:translate3d(0,calc(var(--pin-progress,0)*-3rem),0)]"
     >
@@ -74,10 +74,10 @@ export const Services = () => {
         </h2>
       </Reveal>
 
-      <div className="mt-10 sm:mt-16">
+      <div className="mt-[calc(var(--unit)*1.5)] sm:mt-[calc(var(--unit)*1.03)]">
         {services.map((service, index) => (
           <Reveal key={service.title} delay={index * 0.07}>
-            <div className="group grid gap-3 border-t border-black/15 py-7 transition-colors sm:grid-cols-[6.5rem_1fr_1.2fr] sm:items-center sm:gap-8 sm:py-9">
+            <div className="group grid gap-3 border-t border-black/15 py-[calc(var(--unit)*0.8)] transition-colors sm:grid-cols-[calc(var(--unit)*2.27)_1fr_1.2fr] sm:items-center sm:gap-8 sm:py-[calc(var(--unit)*0.65)]">
               <span className="display text-[clamp(2rem,4.4vw,3.4rem)] leading-none text-black/25">
                 {String(index + 1).padStart(2, "0")}
               </span>
