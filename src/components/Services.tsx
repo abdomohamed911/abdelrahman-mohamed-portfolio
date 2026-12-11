@@ -69,8 +69,8 @@ export const Services = () => {
       className="mx-auto w-full max-w-[1400px] [transform:translate3d(0,calc(var(--pin-progress,0)*-3rem),0)]"
     >
       <Reveal>
-        <h2 className="display outline-type text-center text-[clamp(3rem,13vw,11rem)]">
-          <MaskedLines lines={["Services"]} lineClassName="text-center" />
+        <h2 className="display outline-type text-left text-[clamp(3rem,13vw,11rem)]">
+          <MaskedLines lines={["Services"]} lineClassName="text-left" />
         </h2>
       </Reveal>
 
