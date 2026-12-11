@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", to: "/" },
+  { label: "Customers", to: "/customers" },
+  { label: "Projects", to: "/projects" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export const Navigation = () => {
@@ -24,21 +25,28 @@ export const Navigation = () => {
           scrolled ? "backdrop-blur-md" : ""
         }`}
       >
-        <a href="#top" className="display text-[13px] tracking-[0.14em] text-white mix-blend-difference">
+        <Link to="/" className="display text-[13px] tracking-[0.14em] text-white mix-blend-difference">
           A.M.
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-9 text-[10px] uppercase tracking-[0.24em] text-white mix-blend-difference sm:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="opacity-70 transition-opacity hover:opacity-100">
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) =>
+                `transition-opacity ${isActive ? "opacity-100" : "opacity-60 hover:opacity-100"}`
+              }
+            >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
-        <a href="#contact" className="pill !px-5 !py-3 text-[10px]">
+        <Link to="/contact" className="pill !px-5 !py-3 text-[10px]">
           Contact me
-        </a>
+        </Link>
       </div>
     </header>
   );
