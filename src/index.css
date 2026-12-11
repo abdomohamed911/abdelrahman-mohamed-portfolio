@@ -24,6 +24,8 @@
     --input: 0 0% 14%;
     --ring: 21 100% 56%;
     --radius: 1.5rem;
+    /* one spacing unit: 6% of the viewport, capped when the 1600px shell is reached */
+    --unit: min(6vw, 96px);
   }
 
   html {
@@ -132,6 +134,20 @@
   .edge-fade {
     mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  /* page shell: same gutter on both sides, content capped at 1600px */
+  .shell {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: calc(var(--unit) * 1.4);
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: var(--unit);
+    }
   }
 }
 
