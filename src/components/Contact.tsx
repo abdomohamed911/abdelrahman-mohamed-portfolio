@@ -38,7 +38,7 @@ export const Contact = () => {
   const field = fieldClass;
 
   return (
-    <section id="contact" className="shell relative bg-[#f2f0ec] pb-[calc(var(--unit)*2)] pt-[calc(var(--unit)*0.5)] text-[#0c0c0c] sm:pb-[calc(var(--unit)*2)] sm:pt-[var(--unit)]">
+    <section id="contact" className="shell relative bg-[#f2f0ec] pb-[calc(var(--unit)*2)] pt-[calc(var(--unit)*2)] text-[#0c0c0c] sm:pb-[calc(var(--unit)*2)] sm:pt-[var(--unit)]">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
           <h2 className="display max-w-[calc(var(--unit)*6)] text-[clamp(2.8rem,9vw,7rem)] uppercase leading-[0.82] tracking-[-0.02em]">
