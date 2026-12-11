@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { FloatingObjectsProjects } from "@/components/FloatingObjects";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { MaskedLines } from "@/components/MaskedLines";
 
 type Project = {
   title: string;
@@ -190,7 +191,9 @@ export const Projects = () => (
     <div className="mx-auto max-w-[1400px]">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Reveal>
-          <h2 className="display outline-display text-[clamp(2.4rem,9vw,7rem)]">Projects</h2>
+          <h2 className="display outline-display text-[clamp(2.4rem,9vw,7rem)]">
+            <MaskedLines lines={["Projects"]} />
+          </h2>
         </Reveal>
         <Reveal delay={0.08}>
           <p className="max-w-xs text-[13px] leading-relaxed text-white/45">
