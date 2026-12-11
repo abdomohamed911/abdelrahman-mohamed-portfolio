@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Character } from "@/components/Character";
+import { FloatingObjectsHero } from "@/components/FloatingObjects";
 
 const stack = [
   "React",
@@ -20,6 +21,7 @@ const stack = [
 export const Hero = () => {
   return (
     <section id="top" className="relative overflow-hidden bg-[#080808] pb-6 pt-24 sm:pt-28">
+      <FloatingObjectsHero />
       <div className="mx-auto max-w-[1500px] px-4 sm:px-8">
         <p className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.26em] text-white/45">
           <span className="h-1.5 w-1.5 rounded-full bg-[#ff5a1f]" aria-hidden="true" />
