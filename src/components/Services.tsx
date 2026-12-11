@@ -77,12 +77,16 @@ export const Services = () => {
       <div className="mt-[calc(var(--unit)*1.5)] sm:mt-[calc(var(--unit)*1.03)]">
         {services.map((service, index) => (
           <Reveal key={service.title} delay={index * 0.07}>
-            <div className="group grid gap-3 border-t border-black/15 py-[calc(var(--unit)*0.8)] transition-colors sm:grid-cols-[calc(var(--unit)*1.85)_1fr_1.2fr] sm:items-center sm:gap-8 sm:py-[calc(var(--unit)*0.65)]">
+            <div className="group grid gap-3 border-t border-black/15 py-[calc(var(--unit)*0.8)] transition-colors sm:grid-cols-[calc(var(--unit)*1.85)_1fr] sm:items-start sm:gap-8 sm:py-[calc(var(--unit)*0.65)]">
               <span className="display text-[clamp(2rem,4.4vw,3.4rem)] leading-none text-black/25">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="display text-[clamp(1.5rem,3.2vw,2.6rem)] text-[#0c0c0c]">{service.title}</h3>
-              <p className="max-w-xl text-[14px] leading-relaxed text-black/55 sm:text-[15px]">{service.body}</p>
+              <div>
+                <h3 className="display text-[clamp(1.5rem,3.2vw,2.6rem)] text-[#0c0c0c]">{service.title}</h3>
+                <p className="mt-3 max-w-[calc(var(--unit)*10)] text-[14px] leading-relaxed text-black/55 sm:text-[15px]">
+                  {service.body}
+                </p>
+              </div>
             </div>
           </Reveal>
         ))}
