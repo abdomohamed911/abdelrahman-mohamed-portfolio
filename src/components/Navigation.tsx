@@ -40,7 +40,7 @@ export const Navigation = () => {
     <>
       <header className="fixed inset-x-0 top-0 z-50">
         <div
-          className={`mx-auto flex max-w-[1500px] items-center justify-between px-4 py-4 transition-colors duration-500 sm:px-8 ${
+          className={`shell flex items-center justify-between py-4 transition-colors duration-500 ${
             scrolled ? (onLight ? "bg-[#f2f0ec]/85 backdrop-blur-md" : "backdrop-blur-md") : ""
           }`}
         >
