@@ -69,6 +69,41 @@ const projects: Project[] = [
   },
 ];
 
+const cropFrames = [
+  { position: "0% 0%", scale: "" },
+  { position: "100% 45%", scale: "scale-[1.12]" },
+  { position: "0% 100%", scale: "scale-[1.12]" },
+];
+
+const ProjectMedia = ({ src, title, wide }: { src: string; title: string; wide?: boolean }) => (
+  <div
+    className={`grid w-full grid-cols-2 grid-rows-3 gap-1 overflow-hidden rounded-[1.1rem] bg-[#151515] ${
+      wide ? "aspect-[16/10]" : "aspect-[16/10]"
+    }`}
+  >
+    {cropFrames.map((frame, i) => (
+      <div
+        key={i}
+        className={`overflow-hidden rounded-[0.6rem] ${
+          i === 0 ? "col-span-2 row-span-2" : ""
+        }`}
+      >
+        <img
+          src={src}
+          alt={i === 0 ? `${title} running in a browser` : ""}
+          aria-hidden={i === 0 ? undefined : "true"}
+          width={1280}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: frame.position }}
+          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05] ${frame.scale}`}
+        />
+      </div>
+    ))}
+  </div>
+);
+
 const base = import.meta.env.BASE_URL;
 
 export const Projects = () => (
@@ -109,14 +144,10 @@ export const Projects = () => (
                 rel="noopener noreferrer"
                 className={index === 0 ? "mt-4 block sm:grid sm:grid-cols-[1.35fr_1fr] sm:gap-6" : "mt-4 block"}
               >
-                <img
+                <ProjectMedia
                   src={`${base}${project.image}.webp`}
-                  alt={`${project.title} running in a browser`}
-                  width={1280}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full rounded-[1.1rem] object-cover"
+                  title={project.title}
+                  wide={index === 0}
                 />
                 <div className={index === 0 ? "mt-4 sm:mt-0 sm:self-center" : "mt-4"}>
                   <h3 className="display text-[clamp(1.3rem,2.4vw,2rem)] text-white">{project.title}</h3>
