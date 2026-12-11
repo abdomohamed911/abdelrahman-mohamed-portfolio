@@ -10,11 +10,13 @@ type Project = {
   stack: string[];
   live: string;
   api?: string;
+  kind: string;
 };
 
 const projects: Project[] = [
   {
     title: "Ironmonger",
+    kind: "Storefront",
     image: "1-ironmonger",
     summary:
       "A React and TypeScript storefront with working accounts, carts and orders, backed by Express and MongoDB. The repository includes Redis caching, Docker Compose and a k6 load test.",
@@ -24,6 +26,7 @@ const projects: Project[] = [
   },
   {
     title: "AI Code Review Assistant",
+    kind: "Developer tool",
     image: "17-10-ai-code-review-assistant",
     summary:
       "Reviews pull request diffs with OpenAI or Anthropic and returns structured findings per file. The browser demo runs rule-based checks and shows an example of model output; it does not call either API.",
@@ -32,6 +35,7 @@ const projects: Project[] = [
   },
   {
     title: "ReviQuiz",
+    kind: "Course app",
     image: "18-11-revquiz-platform",
     summary: "A course revision app with timed quizzes, question navigation and score tracking.",
     stack: ["React", "TypeScript", "Express", "MongoDB"],
@@ -39,6 +43,7 @@ const projects: Project[] = [
   },
   {
     title: "Document RAG",
+    kind: "Search demo",
     image: "19-12-document-rag",
     summary:
       "Searches Sherlock Holmes stories using embeddings and keyword matching. The demo shows matching passages with scores and answers by quoting the text rather than calling a language model.",
@@ -47,6 +52,7 @@ const projects: Project[] = [
   },
   {
     title: "Census Income Model",
+    kind: "Model demo",
     image: "20-13-census-income-model",
     summary:
       "Compares classifiers on the UCI Adult dataset using pandas and scikit-learn. The demo runs a prediction, and the repo records results on held-out data.",
@@ -55,6 +61,7 @@ const projects: Project[] = [
   },
   {
     title: "Code Quality Analyzer",
+    kind: "Browser tool",
     image: "21-14-code-quality-analyzer",
     summary: "A browser demo for reviewing code quality, including complexity and maintainability.",
     stack: ["JavaScript"],
@@ -62,6 +69,7 @@ const projects: Project[] = [
   },
   {
     title: "Task Management API",
+    kind: "Workspace app",
     image: "2-task-management-api",
     summary:
       "A Notion-style workspace where pages live in a sidebar and the block editor handles headings, bullets and to-dos that save as you type. You can sign up, give a task a priority colour and a due date, drag pages and blocks around, run a 25 minute focus timer, and see tasks on a calendar on the day they are due.",
@@ -191,41 +199,87 @@ export const Projects = () => (
         </Reveal>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
+      <div className="mt-10 flex flex-col gap-5 sm:mt-14 sm:gap-6">
         {projects.map((project, index) => (
-          <Reveal
-            key={project.title}
-            delay={index * 0.06}
-            className={index === 0 ? "sm:col-span-2" : undefined}
-          >
+          <Reveal key={project.title} delay={index * 0.05}>
             <Tilt>
-            <article className="group h-full overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0f0f0f] p-4 transition-colors hover:border-white/25 sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="font-display text-[12px] tracking-[0.2em] text-white/30">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="rounded-full border border-white/15 px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] text-white/55">
-                  Live project
-                </span>
-              </div>
+              <article className="group overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#0f0f0f] p-4 transition-colors hover:border-white/25 sm:rounded-[2.2rem] sm:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-4 sm:gap-7">
+                    <span className="display text-[clamp(2.1rem,5vw,3.4rem)] leading-none text-white/90">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <p className="text-[9px] uppercase tracking-[0.24em] text-white/35">Type</p>
+                      <p className="mt-1 text-[13px] text-white/70">{project.kind}</p>
+                    </div>
+                  </div>
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 rounded-full border border-white/25 px-4 py-2 text-[9px] uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white/60 hover:text-white sm:px-5 sm:py-2.5"
+                  >
+                    Live project
+                  </a>
+                </div>
 
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={index === 0 ? "mt-4 block sm:grid sm:grid-cols-[1.35fr_1fr] sm:gap-6" : "mt-4 block"}
-              >
-                <ProjectMedia
-                  src={`${base}${project.image}.webp`}
-                  title={project.title}
-                  wide={index === 0}
-                />
-                <div className={index === 0 ? "mt-4 sm:mt-0 sm:self-center" : "mt-4"}>
-                  <h3 className="display text-[clamp(1.3rem,2.4vw,2rem)] text-white">{project.title}</h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/50 sm:text-[14px]">
-                    {project.summary}
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 grid gap-2 sm:grid-cols-[1.35fr_1fr]"
+                >
+                  <div className="aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-[#151515]">
+                    <img
+                      src={`${base}${project.image}.webp`}
+                      alt={`${project.title} running in a browser`}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: "0% 0%" }}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <div className="aspect-[16/9] overflow-hidden rounded-[1.1rem] bg-[#151515]">
+                      <img
+                        src={`${base}${project.image}.webp`}
+                        alt=""
+                        aria-hidden="true"
+                        width={1280}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ objectPosition: "100% 45%" }}
+                        className="h-full w-full scale-[1.12] object-cover transition-transform duration-700 group-hover:scale-[1.16]"
+                      />
+                    </div>
+                    <div className="aspect-[16/9] overflow-hidden rounded-[1.1rem] bg-[#151515]">
+                      <img
+                        src={`${base}${project.image}.webp`}
+                        alt=""
+                        aria-hidden="true"
+                        width={1280}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ objectPosition: "0% 100%" }}
+                        className="h-full w-full scale-[1.12] object-cover transition-transform duration-700 group-hover:scale-[1.16]"
+                      />
+                    </div>
+                  </div>
+                </a>
+
+                <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
+                  <div className="max-w-2xl">
+                    <h3 className="display text-[clamp(1.5rem,3vw,2.4rem)] text-white">{project.title}</h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-white/50 sm:text-[14px]">
+                      {project.summary}
+                    </p>
+                  </div>
+                  <ul className="flex flex-wrap gap-1.5">
                     {project.stack.map((item) => (
                       <li
                         key={item}
@@ -236,31 +290,30 @@ export const Projects = () => (
                     ))}
                   </ul>
                 </div>
-              </a>
 
-              <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-white/8 pt-3">
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#ff8a4c] hover:text-[#ffb03a]"
-                >
-                  Open live site
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-                {project.api ? (
+                <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-white/8 pt-3">
                   <a
-                    href={project.api}
+                    href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-white/40 hover:text-white/70"
+                    className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#ff8a4c] hover:text-[#ffb03a]"
                   >
-                    Catalog API
+                    Open live site
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                ) : null}
-              </div>
-            </article>
+                  {project.api ? (
+                    <a
+                      href={project.api}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-white/40 hover:text-white/70"
+                    >
+                      Catalog API
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              </article>
             </Tilt>
           </Reveal>
         ))}
