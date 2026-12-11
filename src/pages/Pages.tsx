@@ -35,7 +35,7 @@ const partners = [
 
 
 export const Customers = () => (
-  <section className="bg-[#080808] px-4 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
+  <section className="shell bg-[#080808] pb-[calc(var(--unit)*2)] pt-[calc(var(--unit)*3)] sm:pb-[calc(var(--unit)*2.5)] sm:pt-[calc(var(--unit)*3.2)]">
     <div className="mx-auto max-w-[1400px]">
       <Reveal>
         <p className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.26em] text-white/45">
@@ -89,7 +89,7 @@ export const ProjectsPage = () => (
 
 export const ContactPage = () => (
   <div className="bg-[#f2f0ec] pt-20 text-[#0c0c0c] sm:pt-24">
-    <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+    <div className="shell">
       <Reveal>
         <p className="text-[10px] uppercase tracking-[0.26em] text-black/40">Contact</p>
       </Reveal>
