@@ -1,3 +1,4 @@
+import { FloatingObjectsProjects } from "@/components/FloatingObjects";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
@@ -72,10 +73,11 @@ const base = import.meta.env.BASE_URL;
 
 export const Projects = () => (
   <section id="projects" className="relative bg-[#080808] px-4 py-16 sm:px-8 sm:py-24">
+      <FloatingObjectsProjects />
     <div className="mx-auto max-w-[1400px]">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Reveal>
-          <h2 className="display text-[clamp(2.4rem,9vw,7rem)] text-white">Projects</h2>
+          <h2 className="display outline-display text-[clamp(2.4rem,9vw,7rem)]">Projects</h2>
         </Reveal>
         <Reveal delay={0.08}>
           <p className="max-w-xs text-[13px] leading-relaxed text-white/45">
