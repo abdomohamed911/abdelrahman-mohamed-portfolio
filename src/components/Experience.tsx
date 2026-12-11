@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/Reveal";
+
 type Job = {
   role: string;
   org: string;
@@ -53,30 +55,30 @@ const jobs: Job[] = [
   },
 ];
 
-export const Experience = () => {
-  return (
-    <section id="experience" className="px-5 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="display text-[clamp(2.2rem,7vw,4.5rem)]">Experience</h2>
-        <div className="mt-10">
-          {jobs.map((job, index) => (
-            <div
-              key={job.role + job.org}
-              className="grid gap-4 border-t border-white/10 py-8 sm:grid-cols-[4rem_1fr_1.5fr] sm:gap-8"
-            >
-              <span className="font-display text-sm text-white/25">
+export const Experience = () => (
+  <section id="experience" className="relative bg-[#f2f0ec] px-4 py-16 text-[#0c0c0c] sm:px-8 sm:py-24">
+    <div className="mx-auto max-w-[1400px]">
+      <Reveal>
+        <h2 className="display text-[clamp(2.4rem,10vw,8rem)]">Experience</h2>
+      </Reveal>
+
+      <div className="mt-10 sm:mt-14">
+        {jobs.map((job, index) => (
+          <Reveal key={`${job.role}-${job.org}`} delay={index * 0.04}>
+            <div className="grid gap-4 border-t border-black/15 py-8 sm:grid-cols-[5rem_1fr_1.25fr] sm:gap-8">
+              <span className="font-display text-[13px] tracking-[0.18em] text-black/35">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
-                <h3 className="display text-lg text-white sm:text-xl">{job.role}</h3>
-                <p className="mt-2 text-sm text-[#ff8a4c]">{job.org}</p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-white/40">
+                <h3 className="display text-[clamp(1.35rem,2.6vw,2rem)]">{job.role}</h3>
+                <p className="mt-2 text-[13px] text-[#b8460f]">{job.org}</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-black/40">
                   {job.period}
                   {job.place ? ` · ${job.place}` : ""}
                 </p>
               </div>
               {job.points.length > 0 ? (
-                <ul className="space-y-3 text-sm leading-relaxed text-white/55">
+                <ul className="space-y-3 text-[13px] leading-relaxed text-black/55 sm:text-[14px]">
                   {job.points.map((point) => (
                     <li key={point} className="flex gap-3">
                       <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#ff5a1f]" />
@@ -84,11 +86,16 @@ export const Experience = () => {
                     </li>
                   ))}
                 </ul>
-              ) : null}
+              ) : (
+                <p className="text-[13px] leading-relaxed text-black/45">
+                  Retail floor work alongside study, mostly helping people find what they came in for.
+                </p>
+              )}
             </div>
-          ))}
-        </div>
+          </Reveal>
+        ))}
+        <div className="border-t border-black/15" />
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
