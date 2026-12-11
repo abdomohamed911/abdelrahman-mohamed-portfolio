@@ -4,18 +4,37 @@ import { Reveal } from "@/components/Reveal";
 
 const email = "Abdelrahmanmohamed9112@gmail.com";
 
+const fieldClass =
+  "peer w-full border-b border-black/20 bg-transparent py-3 text-[14px] text-[#0c0c0c] outline-none transition-colors placeholder:text-black/35 focus:border-transparent";
+
+const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <label className="group flex flex-col gap-1">
+    <span className="text-[10px] uppercase tracking-[0.2em] text-black/40 transition-colors duration-300 group-focus-within:text-[#ff5a1f]">
+      {label}
+    </span>
+    <div className="relative">
+      {children}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-[#ff5a1f] transition-transform duration-300 ease-out peer-focus:scale-x-100"
+      />
+    </div>
+  </label>
+);
+
 export const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [opening, setOpening] = useState(false);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setOpening(true);
     const subject = encodeURIComponent(`Portfolio enquiry from ${form.name || "someone"}`);
     const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}\n${form.phone}`.trim());
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
   };
 
-  const field =
-    "w-full border-b border-black/20 bg-transparent py-3 text-[14px] text-[#0c0c0c] outline-none transition-colors placeholder:text-black/35 focus:border-[#ff5a1f]";
+  const field = fieldClass;
 
   return (
     <section id="contact" className="relative bg-[#f2f0ec] px-4 pb-24 pt-6 text-[#0c0c0c] sm:px-8 sm:pb-32">
@@ -83,8 +102,7 @@ export const Contact = () => {
 
           <Reveal delay={0.08}>
             <form onSubmit={handleSubmit} className="grid gap-6 sm:grid-cols-2">
-              <label className="flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-black/40">Full name</span>
+              <Field label="Full name">
                 <input
                   required
                   className={field}
@@ -92,9 +110,8 @@ export const Contact = () => {
                   onChange={(event) => setForm({ ...form, name: event.target.value })}
                   placeholder="Your name"
                 />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-black/40">Email</span>
+              </Field>
+              <Field label="Email">
                 <input
                   required
                   type="email"
@@ -103,31 +120,46 @@ export const Contact = () => {
                   onChange={(event) => setForm({ ...form, email: event.target.value })}
                   placeholder="you@company.com"
                 />
-              </label>
-              <label className="flex flex-col gap-1 sm:col-span-2">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-black/40">Phone</span>
-                <input
-                  className={field}
-                  value={form.phone}
-                  onChange={(event) => setForm({ ...form, phone: event.target.value })}
-                  placeholder="Optional"
-                />
-              </label>
-              <label className="flex flex-col gap-1 sm:col-span-2">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-black/40">Message</span>
-                <textarea
-                  required
-                  rows={4}
-                  className={`${field} resize-none`}
-                  value={form.message}
-                  onChange={(event) => setForm({ ...form, message: event.target.value })}
-                  placeholder="What are you building?"
-                />
-              </label>
+              </Field>
               <div className="sm:col-span-2">
-                <button type="submit" className="pill-dark">
-                  Send
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <Field label="Phone">
+                  <input
+                    className={field}
+                    value={form.phone}
+                    onChange={(event) => setForm({ ...form, phone: event.target.value })}
+                    placeholder="Optional"
+                  />
+                </Field>
+              </div>
+              <div className="sm:col-span-2">
+                <Field label="Message">
+                  <textarea
+                    required
+                    rows={4}
+                    className={`${field} resize-none`}
+                    value={form.message}
+                    onChange={(event) => setForm({ ...form, message: event.target.value })}
+                    placeholder="What are you building?"
+                  />
+                </Field>
+              </div>
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  disabled={opening}
+                  className="pill-dark group/btn relative overflow-hidden transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70"
+                >
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    {opening ? "Opening your mail app" : "Send"}
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 z-0 origin-left scale-x-0 bg-[#ff8a4c] transition-transform duration-300 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100"
+                  />
                 </button>
                 <p className="mt-3 text-[11px] text-black/40">
                   This opens your mail app with the message ready to send.
