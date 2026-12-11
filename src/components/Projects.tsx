@@ -228,9 +228,9 @@ export const Projects = () => (
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 grid gap-2 sm:grid-cols-[1.35fr_1fr]"
+                  className="mt-5 grid gap-2 sm:h-[clamp(15rem,31vw,26rem)] sm:grid-cols-[1.35fr_1fr]"
                 >
-                  <div className="aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-[#151515]">
+                  <div className="aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-[#151515] sm:aspect-auto sm:h-full">
                     <img
                       src={`${base}${project.image}.webp`}
                       alt={`${project.title} running in a browser`}
@@ -242,8 +242,8 @@ export const Projects = () => (
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="grid gap-2">
-                    <div className="aspect-[16/9] overflow-hidden rounded-[1.1rem] bg-[#151515]">
+                  <div className="grid gap-2 sm:grid-rows-2">
+                    <div className="aspect-[16/9] overflow-hidden rounded-[1.1rem] bg-[#151515] sm:aspect-auto sm:min-h-0">
                       <img
                         src={`${base}${project.image}.webp`}
                         alt=""
@@ -256,7 +256,7 @@ export const Projects = () => (
                         className="h-full w-full scale-[1.12] object-cover transition-transform duration-700 group-hover:scale-[1.16]"
                       />
                     </div>
-                    <div className="aspect-[16/9] overflow-hidden rounded-[1.1rem] bg-[#151515]">
+                    <div className="aspect-[16/9] overflow-hidden rounded-[1.1rem] bg-[#151515] sm:aspect-auto sm:min-h-0">
                       <img
                         src={`${base}${project.image}.webp`}
                         alt=""
