@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { MaskedLines } from "@/components/MaskedLines";
 
 const email = "Abdelrahmanmohamed9112@gmail.com";
 
@@ -41,9 +42,7 @@ export const Contact = () => {
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
           <h2 className="display text-[clamp(2.8rem,9vw,7rem)] uppercase leading-[0.82] tracking-[-0.02em]">
-            <span className="block">Let&apos;s</span>
-            <span className="block">Get in</span>
-            <span className="block">Touch</span>
+            <MaskedLines lines={["Let's", "Get in", "Touch"]} stagger={0.11} />
           </h2>
         </Reveal>
 
