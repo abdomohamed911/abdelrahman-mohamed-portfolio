@@ -119,8 +119,8 @@ export const Fullscreen = () => (
     </div>
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-2/3"
-      style={{ background: "linear-gradient(to top, #080808 8%, rgba(8,8,8,0.85) 42%, transparent 100%)" }}
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-1/2"
+      style={{ background: "linear-gradient(to top, #080808 0%, rgba(8,8,8,0.72) 38%, transparent 100%)" }}
     />
     <div className="relative z-10 flex min-h-screen flex-col justify-between p-6 sm:p-10">
       <div className="flex items-center justify-between">
