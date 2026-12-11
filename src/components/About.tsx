@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { FloatingObjects } from "@/components/FloatingObjects";
 import { Reveal } from "@/components/Reveal";
@@ -21,10 +22,10 @@ export const About = () => (
       </Reveal>
       <Reveal delay={0.16}>
         <div className="mt-10 flex justify-center">
-          <a href="#contact" className="pill">
+          <Link to="/contact" className="pill">
             Let&apos;s talk
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </Reveal>
     </div>
