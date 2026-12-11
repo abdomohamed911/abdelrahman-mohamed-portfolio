@@ -20,10 +20,10 @@ const Index = () => {
         <Education />
         <Contact />
       </main>
-      <footer className="border-t border-border/50 px-6 py-10">
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>Abdelrahman Mohamed, Alexandria, Egypt</p>
-          <p>Built with React, TypeScript and Tailwind CSS.</p>
+      <footer className="border-t border-white/10 px-5 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 text-[11px] uppercase tracking-[0.18em] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Abdelrahman Mohamed</p>
+          <p>Alexandria, Egypt</p>
         </div>
       </footer>
     </div>
