@@ -56,16 +56,16 @@ const jobs: Job[] = [
 ];
 
 export const Experience = () => (
-  <section id="experience" className="relative bg-[#f2f0ec] px-4 py-16 text-[#0c0c0c] sm:px-8 sm:py-24">
+  <section id="experience" className="relative bg-[#f2f0ec] px-[calc(var(--unit)*1.4)] py-[calc(var(--unit)*2)] text-[#0c0c0c] sm:px-[calc(var(--unit)*2)] sm:py-[var(--unit)]">
     <div className="mx-auto max-w-[1400px]">
       <Reveal>
         <h2 className="display text-[clamp(2.4rem,10vw,8rem)]">Experience</h2>
       </Reveal>
 
-      <div className="mt-10 sm:mt-14">
+      <div className="mt-[calc(var(--unit)*1.5)] sm:mt-[calc(var(--unit)*1.03)]">
         {jobs.map((job, index) => (
           <Reveal key={`${job.role}-${job.org}`} delay={index * 0.04}>
-            <div className="grid gap-4 border-t border-black/15 py-8 sm:grid-cols-[5rem_1fr_1.25fr] sm:gap-8">
+            <div className="grid gap-4 border-t border-black/15 py-[calc(var(--unit)*0.65)] sm:grid-cols-[calc(var(--unit)*1.85)_1fr_1.25fr] sm:gap-8">
               <span className="font-display text-[13px] tracking-[0.18em] text-black/35">
                 {String(index + 1).padStart(2, "0")}
               </span>
