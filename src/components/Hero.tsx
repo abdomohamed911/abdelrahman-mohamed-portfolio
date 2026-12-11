@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Character } from "@/components/Character";
 
@@ -44,10 +45,10 @@ export const Hero = () => {
               click.
             </p>
             <div className="flex sm:justify-end">
-              <a href="#contact" className="pill">
+              <Link to="/contact" className="pill">
                 Contact me
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
