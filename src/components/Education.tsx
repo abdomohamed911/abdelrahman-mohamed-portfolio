@@ -8,7 +8,7 @@ const certificates = [
 ];
 
 export const Education = () => (
-  <section id="education" className="relative bg-[#f2f0ec] px-4 pb-20 text-[#0c0c0c] sm:px-8 sm:pb-28">
+  <section id="education" className="relative bg-[#f2f0ec] px-[calc(var(--unit)*1.4)] pb-[calc(var(--unit)*2)] text-[#0c0c0c] sm:px-[calc(var(--unit)*2)] sm:pb-[calc(var(--unit)*2.5)]">
     <div className="mx-auto max-w-[1400px]">
       <Reveal>
         <h2 className="display text-[clamp(2.4rem,10vw,8rem)]">Education</h2>
