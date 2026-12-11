@@ -179,3 +179,25 @@
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .marquee-track, .marquee-track-reverse, .float-slow { animation: none !important; }
 }
+
+/* Layered sheets: each major panel slides over the one above it */
+#about,
+#services,
+#projects,
+#contact,
+section[aria-label="Selected work preview"] {
+  position: relative;
+  border-radius: 1.75rem 1.75rem 0 0;
+  margin-top: -1.25rem;
+}
+
+@media (min-width: 640px) {
+  #about,
+  #services,
+  #projects,
+  #contact,
+  section[aria-label="Selected work preview"] {
+    border-radius: 2.5rem 2.5rem 0 0;
+    margin-top: -2rem;
+  }
+}
