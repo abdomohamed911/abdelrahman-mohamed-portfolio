@@ -8,7 +8,7 @@ export const About = () => (
     <FloatingObjects />
     <div className="relative mx-auto max-w-4xl text-center">
       <Reveal>
-        <h2 className="display text-[clamp(2.6rem,11vw,8.5rem)] text-white/85">About me</h2>
+        <h2 className="display outline-display text-[clamp(2.6rem,11vw,8.5rem)]">About me</h2>
       </Reveal>
       <Reveal delay={0.1}>
         <p className="mx-auto mt-8 max-w-2xl text-[15px] leading-[1.75] text-white/60 sm:text-lg">
