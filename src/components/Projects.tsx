@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 type Project = {
   title: string;
@@ -37,14 +38,16 @@ const projects: Project[] = [
   {
     title: "Document RAG",
     image: "19-12-document-rag",
-    summary: "Searches Sherlock Holmes stories using embeddings and keyword matching. The demo shows matching passages with scores and answers by quoting the text rather than calling a language model.",
+    summary:
+      "Searches Sherlock Holmes stories using embeddings and keyword matching. The demo shows matching passages with scores and answers by quoting the text rather than calling a language model.",
     stack: ["Python", "Embeddings", "TF-IDF"],
     live: "https://document-rag-1bw9.onrender.com",
   },
   {
     title: "Census Income Model",
     image: "20-13-census-income-model",
-    summary: "Compares classifiers on the UCI Adult dataset using pandas and scikit-learn. The demo runs a prediction, and the repo records results on held-out data.",
+    summary:
+      "Compares classifiers on the UCI Adult dataset using pandas and scikit-learn. The demo runs a prediction, and the repo records results on held-out data.",
     stack: ["Python", "pandas", "scikit-learn"],
     live: "https://census-income-model.onrender.com",
   },
@@ -58,7 +61,8 @@ const projects: Project[] = [
   {
     title: "Task Management API",
     image: "2-task-management-api",
-    summary: "A Notion-style workspace where pages live in a sidebar and the block editor handles headings, bullets and to-dos that save as you type. You can sign up, give a task a priority colour and a due date, drag pages and blocks around, run a 25 minute focus timer, and see tasks on a calendar on the day they are due.",
+    summary:
+      "A Notion-style workspace where pages live in a sidebar and the block editor handles headings, bullets and to-dos that save as you type. You can sign up, give a task a priority colour and a due date, drag pages and blocks around, run a 25 minute focus timer, and see tasks on a calendar on the day they are due.",
     stack: ["JavaScript", "Node.js", "Express"],
     live: "https://task-management-api-yc0p.onrender.com/app/",
   },
@@ -66,89 +70,96 @@ const projects: Project[] = [
 
 const base = import.meta.env.BASE_URL;
 
-export const Projects = () => {
-  return (
-    <section id="projects" className="px-5 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="display text-[clamp(2.2rem,7vw,4.5rem)]">Selected work</h2>
-        <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/50">
-          Seven things I built and shipped. Every card opens the live demo.
-        </p>
+export const Projects = () => (
+  <section id="projects" className="relative bg-[#080808] px-4 py-16 sm:px-8 sm:py-24">
+    <div className="mx-auto max-w-[1400px]">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal>
+          <h2 className="display text-[clamp(2.4rem,9vw,7rem)] text-white">Projects</h2>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <p className="max-w-xs text-[13px] leading-relaxed text-white/45">
+            Seven things I built and shipped. Every card opens the live demo.
+          </p>
+        </Reveal>
+      </div>
 
-        <div className="mt-12">
-          {projects.map((project, index) => (
-            <article
-              key={project.title}
-              className="grid gap-6 border-t border-white/10 py-10 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-12"
-            >
-              <div>
-                <div className="flex items-baseline gap-4">
-                  <span className="font-display text-sm text-white/25">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="display text-[clamp(1.5rem,3.6vw,2.4rem)] text-white">
-                    {project.title}
-                  </h3>
-                </div>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-white/55">
-                  {project.summary}
-                </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {project.stack.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] text-white/50"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pill"
-                    aria-label={`Open the ${project.title} live demo`}
-                  >
-                    Live demo
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                  {project.api ? (
-                    <a
-                      href={project.api}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] uppercase tracking-[0.18em] text-white/55 transition-colors hover:text-white"
-                    >
-                      Catalog API
-                    </a>
-                  ) : null}
-                </div>
+      <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
+        {projects.map((project, index) => (
+          <Reveal
+            key={project.title}
+            delay={index * 0.03}
+            className={index === 0 ? "sm:col-span-2" : undefined}
+          >
+            <article className="group h-full overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0f0f0f] p-4 transition-colors hover:border-white/25 sm:p-5">
+              <div className="flex items-center justify-between">
+                <span className="font-display text-[12px] tracking-[0.2em] text-white/30">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="rounded-full border border-white/15 px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] text-white/55">
+                  Live project
+                </span>
               </div>
 
               <a
                 href={project.live}
                 target="_blank"
-                rel="noreferrer"
-                className="group block overflow-hidden rounded-[1.35rem] border border-white/10"
-                tabIndex={-1}
-                aria-hidden="true"
+                rel="noopener noreferrer"
+                className={index === 0 ? "mt-4 block sm:grid sm:grid-cols-[1.35fr_1fr] sm:gap-6" : "mt-4 block"}
               >
                 <img
                   src={`${base}${project.image}.webp`}
-                  alt=""
+                  alt={`${project.title} running in a browser`}
                   width={1280}
                   height={800}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[8/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="aspect-[16/10] w-full rounded-[1.1rem] object-cover"
                 />
+                <div className={index === 0 ? "mt-4 sm:mt-0 sm:self-center" : "mt-4"}>
+                  <h3 className="display text-[clamp(1.3rem,2.4vw,2rem)] text-white">{project.title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-white/50 sm:text-[14px]">
+                    {project.summary}
+                  </p>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {project.stack.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-white/12 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/45"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </a>
+
+              <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-white/8 pt-3">
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#ff8a4c] hover:text-[#ffb03a]"
+                >
+                  Open live site
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                {project.api ? (
+                  <a
+                    href={project.api}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-white/40 hover:text-white/70"
+                  >
+                    Catalog API
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
             </article>
-          ))}
-        </div>
+          </Reveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
