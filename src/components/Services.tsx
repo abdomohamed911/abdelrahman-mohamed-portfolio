@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import { Reveal } from "@/components/Reveal";
+import { MaskedLines } from "@/components/MaskedLines";
 
 const services = [
   {
@@ -23,11 +25,53 @@ const services = [
   },
 ];
 
-export const Services = () => (
-  <section id="services" className="relative bg-[#f2f0ec] px-4 py-16 text-[#0c0c0c] sm:px-8 sm:py-24">
-    <div className="mx-auto max-w-[1400px]">
+export const Services = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(min-width: 640px)").matches) return;
+
+    let frame = 0;
+
+    const paint = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      const travel = Math.max(rect.height - window.innerHeight, 1);
+      const progress = Math.min(Math.max(-rect.top / travel, 0), 1);
+      section.style.setProperty("--pin-progress", progress.toFixed(4));
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+  <section
+    ref={sectionRef}
+    id="services"
+    className="relative bg-[#f2f0ec] text-[#0c0c0c] sm:min-h-[175vh]"
+  >
+    <div className="px-4 py-16 sm:sticky sm:top-0 sm:flex sm:min-h-[100svh] sm:items-center sm:overflow-hidden sm:px-8 sm:py-24">
+    <div
+      className="mx-auto w-full max-w-[1400px] [transform:translate3d(0,calc(var(--pin-progress,0)*-3rem),0)]"
+    >
       <Reveal>
-        <h2 className="display outline-type text-center text-[clamp(3rem,13vw,11rem)]">Services</h2>
+        <h2 className="display outline-type text-center text-[clamp(3rem,13vw,11rem)]">
+          <MaskedLines lines={["Services"]} lineClassName="text-center" />
+        </h2>
       </Reveal>
 
       <div className="mt-10 sm:mt-16">
@@ -45,5 +89,7 @@ export const Services = () => (
         <div className="border-t border-black/15" />
       </div>
     </div>
+    </div>
   </section>
-);
+  );
+};
