@@ -1,28 +1,45 @@
-const navItems = [
+import { useEffect, useState } from "react";
+
+const links = [
   { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
   { label: "Work", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Toolkit", href: "#skills" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const Navigation = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-6">
-      <nav className="mx-auto mt-4 flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/10 bg-black/70 px-4 py-2.5 backdrop-blur-md sm:px-5">
-        <a href="#top" className="font-display text-[13px] uppercase tracking-tight text-foreground">
-          Abdelrahman
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={`mx-auto flex max-w-[1500px] items-center justify-between px-4 py-4 transition-colors duration-500 sm:px-8 ${
+          scrolled ? "backdrop-blur-md" : ""
+        }`}
+      >
+        <a href="#top" className="display text-[13px] tracking-[0.14em] text-white mix-blend-difference">
+          A.M.
         </a>
-        <div className="hidden items-center gap-8 text-[10px] uppercase tracking-[0.24em] text-white/55 md:flex">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="transition-colors hover:text-white">
-              {item.label}
+
+        <nav className="hidden items-center gap-9 text-[10px] uppercase tracking-[0.24em] text-white mix-blend-difference sm:flex">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} className="opacity-70 transition-opacity hover:opacity-100">
+              {link.label}
             </a>
           ))}
-        </div>
-        <a href="#contact" className="pill !px-4 !py-2 !text-[10px]">
-          Hire me
+        </nav>
+
+        <a href="#contact" className="pill !px-5 !py-3 text-[10px]">
+          Contact me
         </a>
-      </nav>
+      </div>
     </header>
   );
 };
