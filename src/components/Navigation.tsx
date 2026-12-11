@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 const links = [
   { label: "About", to: "/" },
@@ -10,6 +10,8 @@ const links = [
 
 export const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+  const onLight = pathname.startsWith("/contact");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -22,14 +24,14 @@ export const Navigation = () => {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`mx-auto flex max-w-[1500px] items-center justify-between px-4 py-4 transition-colors duration-500 sm:px-8 ${
-          scrolled ? "backdrop-blur-md" : ""
+          scrolled ? (onLight ? "bg-[#f2f0ec]/85 backdrop-blur-md" : "backdrop-blur-md") : ""
         }`}
       >
-        <Link to="/" className="display text-[13px] tracking-[0.14em] text-white mix-blend-difference">
+        <Link to="/" className={`display text-[13px] tracking-[0.14em] ${onLight ? "text-[#0c0c0c]" : "text-white mix-blend-difference"}`}>
           A.M.
         </Link>
 
-        <nav className="hidden items-center gap-9 text-[10px] uppercase tracking-[0.24em] text-white mix-blend-difference sm:flex">
+        <nav className={`hidden items-center gap-9 text-[10px] uppercase tracking-[0.24em] sm:flex ${onLight ? "text-[#0c0c0c]" : "text-white mix-blend-difference"}`}>
           {links.map((link) => (
             <NavLink
               key={link.to}
