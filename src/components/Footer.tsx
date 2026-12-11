@@ -10,7 +10,7 @@ const shapes = [
 ];
 
 export const Footer = () => (
-  <footer className="relative overflow-hidden bg-[#080808] px-4 pb-8 pt-16 sm:px-8">
+  <footer className="shell relative overflow-hidden bg-[#080808] pb-[calc(var(--unit)*1.4)] pt-[calc(var(--unit)*2)] sm:pb-[calc(var(--unit)*0.42)] sm:pt-[calc(var(--unit)*0.73)]">
     <div className="mx-auto max-w-[1400px]">
       <h2 className="display outline-type-light whitespace-nowrap text-center text-[clamp(1.9rem,9vw,7.5rem)] leading-[0.9]">
         Abdelrahman Mohamed
