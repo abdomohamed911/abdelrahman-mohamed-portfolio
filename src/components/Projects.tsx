@@ -1,3 +1,4 @@
+import { useEffect, useRef, type ReactNode } from "react";
 import { FloatingObjectsProjects } from "@/components/FloatingObjects";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -104,6 +105,75 @@ const ProjectMedia = ({ src, title, wide }: { src: string; title: string; wide?:
   </div>
 );
 
+const Tilt = ({ children }: { children: ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!fine.matches || still.matches) return;
+
+    let rect: DOMRect | null = null;
+    let frame = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+
+    const paint = () => {
+      frame = 0;
+      el.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+      el.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+    };
+
+    const onEnter = () => {
+      rect = el.getBoundingClientRect();
+      el.style.transitionDuration = "90ms";
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (!rect) rect = el.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      tiltX = -py * 7;
+      tiltY = px * 9;
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    const onLeave = () => {
+      rect = null;
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      el.style.transitionDuration = "520ms";
+      el.style.setProperty("--tilt-x", "0deg");
+      el.style.setProperty("--tilt-y", "0deg");
+    };
+
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      el.removeEventListener("pointerenter", onEnter);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className="h-full [transform:perspective(900px)_rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] transition-transform duration-500 will-change-transform"
+    >
+      {children}
+    </div>
+  );
+};
+
 const base = import.meta.env.BASE_URL;
 
 export const Projects = () => (
@@ -125,9 +195,10 @@ export const Projects = () => (
         {projects.map((project, index) => (
           <Reveal
             key={project.title}
-            delay={index * 0.03}
+            delay={index * 0.06}
             className={index === 0 ? "sm:col-span-2" : undefined}
           >
+            <Tilt>
             <article className="group h-full overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0f0f0f] p-4 transition-colors hover:border-white/25 sm:p-5">
               <div className="flex items-center justify-between">
                 <span className="font-display text-[12px] tracking-[0.2em] text-white/30">
@@ -190,6 +261,7 @@ export const Projects = () => (
                 ) : null}
               </div>
             </article>
+            </Tilt>
           </Reveal>
         ))}
       </div>
