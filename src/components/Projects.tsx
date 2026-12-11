@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 type Project = {
   title: string;
@@ -64,59 +64,87 @@ const projects: Project[] = [
   },
 ];
 
+const base = import.meta.env.BASE_URL;
+
 export const Projects = () => {
   return (
-    <section id="projects" className="border-t border-border/40 px-5 py-16">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="text-2xl font-bold sm:text-3xl">Projects</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
+    <section id="projects" className="px-5 py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="display text-[clamp(2.2rem,7vw,4.5rem)]">Selected work</h2>
+        <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/50">
+          Seven things I built and shipped. Every card opens the live demo.
+        </p>
+
+        <div className="mt-12">
+          {projects.map((project, index) => (
             <article
               key={project.title}
-              className="flex flex-col rounded-2xl border border-border/60 bg-card/40 p-6"
+              className="grid gap-6 border-t border-white/10 py-10 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-12"
             >
-              <img
-                src={`${import.meta.env.BASE_URL}${project.image}.webp`}
-                alt={`${project.title} live demo screenshot`}
-                width={1280}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="mb-5 aspect-[8/5] w-full rounded-lg border border-border/60 object-cover"
-              />
-              <h3 className="text-lg font-semibold">{project.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {project.summary}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-border/60 px-2.5 py-1 text-xs text-muted-foreground"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-medium">
-                {project.live ? (
+              <div>
+                <div className="flex items-baseline gap-4">
+                  <span className="font-display text-sm text-white/25">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="display text-[clamp(1.5rem,3.6vw,2.4rem)] text-white">
+                    {project.title}
+                  </h3>
+                </div>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-white/55">
+                  {project.summary}
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {project.stack.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] text-white/50"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-primary hover:underline"
-                  aria-label={`Open ${project.title} demo`}
+                    className="pill"
+                    aria-label={`Open the ${project.title} live demo`}
                   >
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    Live
+                    Live demo
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
-                ) : null}
-                {project.api && (
-                  <a href={project.api} target="_blank" rel="noreferrer" className="text-primary hover:underline">
-                    Catalog API
-                  </a>
-                )}
+                  {project.api ? (
+                    <a
+                      href={project.api}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[11px] uppercase tracking-[0.18em] text-white/55 transition-colors hover:text-white"
+                    >
+                      Catalog API
+                    </a>
+                  ) : null}
+                </div>
               </div>
+
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noreferrer"
+                className="group block overflow-hidden rounded-[1.35rem] border border-white/10"
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <img
+                  src={`${base}${project.image}.webp`}
+                  alt=""
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[8/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </a>
             </article>
           ))}
         </div>
