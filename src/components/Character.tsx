@@ -53,7 +53,7 @@ export const Character = () => {
           }}
         />
         <img
-          src={`${base}portrait.png`}
+          src={`${base}1-portrait.png`}
           alt="Abdelrahman Mohamed"
           width={490}
           height={414}
