@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { CustomCursor } from "@/components/CustomCursor";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -16,6 +17,7 @@ const ScrollToTop = () => {
 export const Layout = () => (
   <div className="relative min-h-screen bg-[#080808]">
     <ScrollToTop />
+    <CustomCursor />
     <Navigation />
     <main>
       <Outlet />
