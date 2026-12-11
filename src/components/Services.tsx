@@ -77,7 +77,7 @@ export const Services = () => {
       <div className="mt-[calc(var(--unit)*1.5)] sm:mt-[calc(var(--unit)*1.03)]">
         {services.map((service, index) => (
           <Reveal key={service.title} delay={index * 0.07}>
-            <div className="group grid gap-3 border-t border-black/15 py-[calc(var(--unit)*0.8)] transition-colors sm:grid-cols-[calc(var(--unit)*2.27)_1fr_1.2fr] sm:items-center sm:gap-8 sm:py-[calc(var(--unit)*0.65)]">
+            <div className="group grid gap-3 border-t border-black/15 py-[calc(var(--unit)*0.8)] transition-colors sm:grid-cols-[calc(var(--unit)*1.85)_1fr_1.2fr] sm:items-center sm:gap-8 sm:py-[calc(var(--unit)*0.65)]">
               <span className="display text-[clamp(2rem,4.4vw,3.4rem)] leading-none text-black/25">
                 {String(index + 1).padStart(2, "0")}
               </span>
