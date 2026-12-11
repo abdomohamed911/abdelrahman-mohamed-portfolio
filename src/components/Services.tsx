@@ -33,8 +33,8 @@ export const Services = () => (
       <div className="mt-10 sm:mt-16">
         {services.map((service, index) => (
           <Reveal key={service.title} delay={index * 0.07}>
-            <div className="group grid gap-3 border-t border-black/15 py-7 transition-colors sm:grid-cols-[5rem_1fr_1.2fr] sm:items-baseline sm:gap-8 sm:py-9">
-              <span className="font-display text-[13px] tracking-[0.18em] text-black/35">
+            <div className="group grid gap-3 border-t border-black/15 py-7 transition-colors sm:grid-cols-[6.5rem_1fr_1.2fr] sm:items-center sm:gap-8 sm:py-9">
+              <span className="display text-[clamp(2rem,4.4vw,3.4rem)] leading-none text-black/25">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="display text-[clamp(1.5rem,3.2vw,2.6rem)] text-[#0c0c0c]">{service.title}</h3>
