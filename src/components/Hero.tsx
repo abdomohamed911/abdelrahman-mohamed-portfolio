@@ -20,7 +20,7 @@ const stack = [
 
 export const Hero = () => {
   return (
-    <section id="top" className="relative overflow-hidden bg-[#080808] pb-[calc(var(--unit)*0.6)] pt-[calc(var(--unit)*2)] sm:pt-[calc(var(--unit)*2.2)]">
+    <section id="top" className="relative overflow-hidden bg-[#080808] pb-[calc(var(--unit)*0.6)] pt-[calc(var(--unit)*4)] sm:pt-[calc(var(--unit)*1.6)]">
       <FloatingObjectsHero />
       <div className="shell">
         <p className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.26em] text-white/45">
