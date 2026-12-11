@@ -120,3 +120,31 @@ export const FloatingObjects = () => (
     </Item>
   </>
 );
+
+export const FloatingObjectsHero = () => (
+  <>
+    <Item className="left-[-4%] top-[26%] h-[clamp(44px,7vw,96px)] w-[clamp(44px,7vw,96px)] sm:left-[2%] sm:top-[30%]" range={[30, -60]} duration={12}>
+      <SilverFlower />
+    </Item>
+    <Item className="right-[-3%] top-[42%] h-[clamp(40px,6.5vw,88px)] w-[clamp(40px,6.5vw,88px)] sm:right-[3%] sm:top-[38%]" range={[50, -40]} duration={9}>
+      <PurpleCube />
+    </Item>
+    <Item className="hidden sm:block left-[3%] top-[44%] h-[clamp(40px,5vw,72px)] w-[clamp(40px,5vw,72px)]" range={[-30, 50]} duration={13}>
+      <RedBall />
+    </Item>
+    <Item className="hidden sm:block right-[5%] top-[56%] h-[clamp(44px,5.5vw,80px)] w-[clamp(44px,5.5vw,80px)]" range={[20, 90]} duration={11}>
+      <PurpleFlower />
+    </Item>
+  </>
+);
+
+export const FloatingObjectsProjects = () => (
+  <>
+    <Item className="right-[-4%] top-[-2%] h-[clamp(48px,7vw,110px)] w-[clamp(48px,7vw,110px)]" range={[40, -70]} duration={10}>
+      <PurpleFlower />
+    </Item>
+    <Item className="left-[-3%] bottom-[6%] h-[clamp(44px,6vw,96px)] w-[clamp(44px,6vw,96px)]" range={[-20, 80]} duration={12}>
+      <SilverFlower />
+    </Item>
+  </>
+);
