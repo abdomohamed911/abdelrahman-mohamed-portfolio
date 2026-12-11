@@ -16,6 +16,23 @@ const rowTwo = [
   { image: "19-12-document-rag", label: "Document RAG results" },
 ];
 
+const orgs = ["Sprints", "Udacity", "IBM SkillsBuild", "Castle at Raya"];
+
+const LogoWall = () => (
+  <div className="marquee edge-fade overflow-hidden border-b border-white/10 py-6 sm:py-8">
+    <div className="marquee-track flex w-max items-center gap-12 whitespace-nowrap sm:gap-20">
+      {[...orgs, ...orgs, ...orgs, ...orgs].map((org, index) => (
+        <span
+          key={`${org}-${index}`}
+          className="display text-[clamp(1.05rem,2.1vw,1.75rem)] uppercase tracking-[0.16em] text-white/35"
+        >
+          {org}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
 const Row = ({ items, reverse }: { items: typeof rowOne; reverse?: boolean }) => (
   <div className="marquee overflow-hidden py-2">
     <div
@@ -44,6 +61,7 @@ const Row = ({ items, reverse }: { items: typeof rowOne; reverse?: boolean }) =>
 
 export const Gallery = () => (
   <section className="relative overflow-hidden bg-[#080808] pb-14 pt-4" aria-label="Selected work preview">
+    <LogoWall />
     <Row items={rowOne} />
     <Row items={rowTwo} reverse />
   </section>
