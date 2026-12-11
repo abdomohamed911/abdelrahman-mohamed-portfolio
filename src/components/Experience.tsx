@@ -55,32 +55,39 @@ const jobs: Job[] = [
 
 export const Experience = () => {
   return (
-    <section id="experience" className="border-t border-border/40 px-5 py-16">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="text-2xl font-bold sm:text-3xl">Experience</h2>
-        <ol className="mt-8 space-y-8">
-          {jobs.map((job) => (
-            <li key={job.role + job.org} className="border-l border-border/60 pl-5">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-base font-semibold">
-                  {job.role}, <span className="text-primary">{job.org}</span>
-                </h3>
-                <p className="text-sm text-muted-foreground">{job.period}</p>
+    <section id="experience" className="px-5 py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="display text-[clamp(2.2rem,7vw,4.5rem)]">Experience</h2>
+        <div className="mt-10">
+          {jobs.map((job, index) => (
+            <div
+              key={job.role + job.org}
+              className="grid gap-4 border-t border-white/10 py-8 sm:grid-cols-[4rem_1fr_1.5fr] sm:gap-8"
+            >
+              <span className="font-display text-sm text-white/25">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="display text-lg text-white sm:text-xl">{job.role}</h3>
+                <p className="mt-2 text-sm text-[#ff8a4c]">{job.org}</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-white/40">
+                  {job.period}
+                  {job.place ? ` · ${job.place}` : ""}
+                </p>
               </div>
-              {job.place && <p className="mt-1 text-sm text-muted-foreground">{job.place}</p>}
-              {job.points.length > 0 && <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
-                {job.points.map((point) => (
-                  <li key={point} className="flex gap-2">
-                    <span aria-hidden="true" className="text-primary">
-                      •
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>}
-            </li>
+              {job.points.length > 0 ? (
+                <ul className="space-y-3 text-sm leading-relaxed text-white/55">
+                  {job.points.map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#ff5a1f]" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );
