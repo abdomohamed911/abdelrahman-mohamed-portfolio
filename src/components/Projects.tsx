@@ -186,7 +186,7 @@ const Tilt = ({ children }: { children: ReactNode }) => {
 const base = import.meta.env.BASE_URL;
 
 export const Projects = () => (
-  <section id="projects" className="relative bg-[#080808] px-4 py-16 sm:px-8 sm:py-24">
+  <section id="projects" className="shell relative bg-[#080808] pb-[calc(var(--unit)*2)] pt-[calc(var(--unit)*2)] sm:pb-[calc(var(--unit)*2.5)] sm:pt-[var(--unit)]">
       <FloatingObjectsProjects />
     <div className="mx-auto max-w-[1400px]">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -202,11 +202,11 @@ export const Projects = () => (
         </Reveal>
       </div>
 
-      <div className="mt-10 flex flex-col gap-5 sm:mt-14 sm:gap-6">
+      <div className="mt-[calc(var(--unit)*1.2)] flex flex-col gap-[calc(var(--unit)*0.85)] sm:mt-[calc(var(--unit)*1.54)] sm:gap-[calc(var(--unit)*3.5)]">
         {projects.map((project, index) => (
           <Reveal key={project.title} delay={index * 0.05}>
             <Tilt>
-              <article className="group overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#0f0f0f] p-4 transition-colors hover:border-white/25 sm:rounded-[2.2rem] sm:p-7">
+              <article className="group overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#0f0f0f] p-[calc(var(--unit)*0.7)] transition-colors hover:border-white/25 sm:rounded-[2.2rem] sm:p-[calc(var(--unit)*0.6)]">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-4 sm:gap-7">
                     <span className="display text-[clamp(2.1rem,5vw,3.4rem)] leading-none text-white/90">
