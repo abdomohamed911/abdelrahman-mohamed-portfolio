@@ -1,31 +1,21 @@
-# Abdelrahman Mohamed - portfolio
+# abdelrahman-mohamed-portfolio
 
-**Live demo:** <https://abdelrahman-mohamed-portfolio.vercel.app/>
+The portfolio site for Abdelrahman Mohamed, served from this repo on Vercel at
+https://abdelrahman-mohamed-portfolio.vercel.app/ and on GitHub Pages at
+https://abdomohamed911.github.io/abdelrahman-mohamed-portfolio/.
 
-A single-page portfolio built with React 18, TypeScript, Vite and Tailwind CSS.
+The finished site is checked in as plain static files under `site/`. `npm run build`
+copies `site/` to `dist/`, which is what both hosts publish, so there is no bundler step
+and nothing to install.
 
-The content comes from his resume: experience, education, certificates, skills and the projects with
-their live links.
+## Commands
 
-## Run it
+- `npm run build` writes `dist/`
+- `npm run dev` serves `site/` at http://localhost:8080
+- `npm run preview` serves `dist/`
 
-```bash
-npm install
-npm run dev      # http://localhost:8080
-npm run build    # static build in dist/
-```
+## Layout
 
-## What is where
-
-| Path | Content |
-| --- | --- |
-| `src/components/Hero.tsx` | Name, one-line role, contact links |
-| `src/components/About.tsx` | Short first-person summary |
-| `src/components/Projects.tsx` | Project cards with live and repo links |
-| `src/components/Experience.tsx` | Roles, newest first |
-| `src/components/Skills.tsx` | Skill groups from the resume |
-| `src/components/Education.tsx` | Degree and certificates |
-| `src/components/Contact.tsx` | Email, LinkedIn, GitHub, location |
-
-Sections are plain React with Tailwind classes: no animation library, no canvas background, so the
-page stays light on a phone.
+- `site/index.html` plus `site/assets/` are the built page and its bundle
+- `site/character.webp`, `site/objects/`, `site/projects/`, `site/shots2/` are its images
+- `vercel.json` pins the build command and the `dist` output directory
